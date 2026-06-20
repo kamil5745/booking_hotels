@@ -8,6 +8,9 @@ class Settings(BaseSettings):
     DB_PASS: str
     DB_NAME: str
 
+    AUTH_SECRET_KEY: str
+    AUTH_ALGORITHM: str
+
     model_config = SettingsConfigDict(env_file=".env")
 
     @property
@@ -17,4 +20,4 @@ class Settings(BaseSettings):
             f"@{self.DB_HOST}:{self.DB_PORT}/{self.DB_NAME}"
         )
 
-settings = Settings()
+settings = Settings() # type: ignore

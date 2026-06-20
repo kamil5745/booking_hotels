@@ -1,4 +1,4 @@
-from sqlalchemy import Column, Date, Integer, ForeignKey, CheckConstraint, Computed, String, JSON
+from sqlalchemy import Column, Integer, ForeignKey, CheckConstraint, String, JSON
 from app.database import Base
 
 
