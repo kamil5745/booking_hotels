@@ -14,7 +14,7 @@ class Rooms(Base):
     description = Column(String)
     price = Column(Integer, nullable=False)
     services = Column(JSON)
-    quantity = Column(Integer, nullable=False)
+    quantity = Column(Integer)
     image_id = Column(Integer)
 
 

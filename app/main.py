@@ -1,24 +1,19 @@
 from fastapi import FastAPI, Query, Depends
 from datetime import date
 from typing import Annotated
-from pydantic import BaseModel, model_validator, ConfigDict
 
 from app.bookings.router import router as router_bookings
 from app.users.router import router as router_users
+from app.hotels.router import router as router_hotels
+from app.hotels.rooms.router import router as router_rooms
 
 
 app = FastAPI()
 
 app.include_router(router_users)
 app.include_router(router_bookings)
-
-
-class SHotel(BaseModel):
-    model_config = ConfigDict(from_attributes=True)
-
-    adress: str
-    name: str
-    stars: int
+app.include_router(router_hotels)
+app.include_router(router_rooms)
 
 
 class SHotelsSearchArgs:
@@ -36,9 +31,10 @@ class SHotelsSearchArgs:
         self.stars = stars
         self.has_spa = has_spa
 
-
-@app.get('/hotels', response_model=list[SHotel])
+'''
+@router.get('/{location}', response_model = list[SHotel])
 def get_hotels(
     search_args: SHotelsSearchArgs = Depends()
 ):
     return search_args
+'''

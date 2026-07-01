@@ -63,9 +63,9 @@ class BookingDAO(BaseDAO):
             #print(get_room_left.compile(engine, compile_kwargs={'literal_binds': True}))
 
             rooms_left = await session.execute(get_room_left) # type: ignore
-            rooms_left: int = rooms_left.scalar() # type: ignore
+            count_rooms_left: int = rooms_left.scalar() # type: ignore
             
-            if rooms_left > 0:
+            if count_rooms_left > 0:
                 get_price = select(Rooms.price).filter_by(id=room_id)
                 price = await session.execute(get_price) # type: ignore
                 price: int = price.scalar() # type: ignore

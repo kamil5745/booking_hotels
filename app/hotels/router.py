@@ -1,11 +1,22 @@
-from fastapi import APIRouter
+from datetime import date
+
+from fastapi import APIRouter, Depends, Request
+
+
+from app.hotels.dao import HotelDAO
+from app.hotels.schemas import SHotel
 
 
 router = APIRouter(
     prefix='/hotels',
-    tags=['Отели']
+    tags=['Отели & Комнаты']
 )
 
-@router.get('')
-def get_hotels():
-    pass
+@router.get('/{location}', response_model = list[SHotel])
+async def get_hotels(
+    location: str,
+    date_from: date,
+    date_to: date,
+):
+    hotels = await HotelDAO.find_all(location=location, date_from=date_from, date_to=date_to)
+    return hotels
