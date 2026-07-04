@@ -19,5 +19,5 @@ async def get_rooms(
     date_from: date,
     date_to: date,
     ):
-    rooms = await RoomDAO.find_all_by_hotel(hotel_id, date_from, date_to)
+    rooms = await RoomDAO.find_all(hotel_id, date_from, date_to)
     return rooms

@@ -82,3 +82,27 @@ class BookingDAO(BaseDAO):
             else:
                 return None
             
+
+    @classmethod
+    async def find_all(cls, user_id: int):
+        async with async_session_maker() as session:
+            query = (
+                select(
+                    Bookings.room_id,
+                    Bookings.user_id,
+                    Bookings.date_from,
+                    Bookings.date_to,
+                    Bookings.price,
+                    Bookings.total_cost,
+                    Bookings.total_days,
+                    Rooms.image_id,
+                    Rooms.name,
+                    Rooms.description,
+                    Rooms.services,
+                    )
+                .select_from(Bookings)
+                .join(Rooms, Bookings.room_id == Rooms.id)
+                .where(Bookings.user_id == user_id)
+            )
+            result = await session.execute(query)
+            return result.mappings().all()
