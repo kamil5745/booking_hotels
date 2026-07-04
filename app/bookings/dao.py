@@ -33,18 +33,10 @@ class BookingDAO(BaseDAO):
         async with async_session_maker() as session:
             booked_rooms = select(Bookings).where(
                 and_(
-                    Bookings.room_id == room_id,
-                    or_(
-                        and_(
-                            Bookings.date_from >= date_from,
-                            Bookings.date_from <= date_to
-                        ),
-                        and_(
-                            Bookings.date_from <= date_from,
-                            Bookings.date_to > date_from
-                        )
+                        Bookings.room_id == room_id,
+                        Bookings.date_from < date_to,
+                        Bookings.date_to > date_from,
                     )
-                )
             ).cte('booked_rooms')
             """
             SELECT rooms.quantity - COUNT(booked_rooms.room_id) FROM rooms
@@ -88,6 +80,7 @@ class BookingDAO(BaseDAO):
         async with async_session_maker() as session:
             query = (
                 select(
+                    Bookings.id,
                     Bookings.room_id,
                     Bookings.user_id,
                     Bookings.date_from,
@@ -106,3 +99,10 @@ class BookingDAO(BaseDAO):
             )
             result = await session.execute(query)
             return result.mappings().all()
+    
+    @classmethod
+    async def delete_user_booking(cls, booking_id: int, user_id: int) -> bool:
+        return await cls.delete_one(
+            model_id = booking_id, 
+            user_id = user_id
+        )
