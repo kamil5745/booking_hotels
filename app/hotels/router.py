@@ -1,6 +1,6 @@
-from datetime import date
+from datetime import date, datetime, timedelta
 
-from fastapi import APIRouter, Depends, Request, status
+from fastapi import APIRouter, Depends, Query, Request, status
 
 
 from app.exceptions import IncorrectBookingDatesException
@@ -18,14 +18,13 @@ async def get_hotel_by_id(hotel_id: int):
     hotel = await HotelDAO.find_by_id(hotel_id)
     return hotel
 
-@router.get('/{location}', response_model = list[SHotel])
-async def get_hotels(
+@router.get("/{location}")
+async def get_hotels_by_location_and_time(
     location: str,
-    date_from: date,
-    date_to: date,
-):
+    date_from: date = Query(..., description=f"Например, {datetime.now().date()}"),
+    date_to: date = Query(..., description=f"Например, {(datetime.now() + timedelta(days=14)).date()}"),
+) -> list[SHotel]:
     if date_from >= date_to:
         raise IncorrectBookingDatesException()
-    hotels = await HotelDAO.find_all(location=location, date_from=date_from, date_to=date_to)
-    return hotels
-
+    hotels = await HotelDAO.find_all(location, date_from, date_to)
+    return hotels # type: ignore
