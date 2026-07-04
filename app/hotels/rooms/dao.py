@@ -6,13 +6,15 @@ from app.bookings.models import Bookings
 from app.database import async_session_maker
 
 
-from sqlalchemy import and_, select, func
+from sqlalchemy import RowMapping, and_, select, func
+from collections.abc import Mapping, Sequence
+from typing import Any
 
 class RoomDAO(BaseDAO):
     model = Rooms
 
     @classmethod
-    async def find_all_by_hotel(
+    async def find_all(
         cls,
         hotel_id: int,
         date_from: date,
