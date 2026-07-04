@@ -12,3 +12,13 @@ class SHotel(BaseModel):
     rooms_quantity: int
     image_id: int
     rooms_left: int
+
+class SHotelDetail(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+    
+    id : int
+    name: str
+    location: str
+    services: list[str]
+    rooms_quantity: int
+    image_id: int

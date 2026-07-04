@@ -42,3 +42,5 @@ class BookingNotFoundException(BookingException):
 class IncorrectBookingDatesException(BookingException):
     status_code=status.HTTP_400_BAD_REQUEST
     detail = "Дата выезда должна быть позже даты заезда"
+
+
