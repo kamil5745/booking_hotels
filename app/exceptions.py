@@ -34,3 +34,11 @@ class RoomConnotBeBooked(BookingException):
 
 class UserIsNotPresentException(BookingException):
     status_code=status.HTTP_401_UNAUTHORIZED
+
+class BookingNotFoundException(BookingException):
+    status_code=status.HTTP_404_NOT_FOUND
+    detail = "Бронирование не найдено"
+
+class IncorrectBookingDatesException(BookingException):
+    status_code=status.HTTP_400_BAD_REQUEST
+    detail = "Дата выезда должна быть позже даты заезда"
