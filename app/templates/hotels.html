@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+ <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -8,9 +8,12 @@
 <body>
     <div>
         {% for hotel in hotels:%}
-        <div>   
-            <h1>{{hotel.name}}</h1>
-            <h4>{{hotel.location}}</h4>
+        <div style="display: flex; margin-bottom: 15px; margin-left: 300px ;">   
+            <img src="{{ url_for('stati c', path= 'images/' + hotel.image_id|string + '.webp')}}", alt="Фото отеля", width="300">
+            <div>
+                <h1>{{hotel.name}}</h1>
+                 <h4>{{hotel.location}}</h4>
+            </div>
         </div>
         {%endfor%}
     </div>
