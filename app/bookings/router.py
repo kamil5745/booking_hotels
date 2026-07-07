@@ -1,6 +1,7 @@
 from datetime import date
 from fastapi import APIRouter, Depends, Request, status
 from pydantic import parse_obj_as
+from fastapi import BackgroundTasks
 
 from app.bookings.dao import BookingDAO
 from app.bookings.schemas import SBooking, SBookingResponse
@@ -21,6 +22,7 @@ async def get_bookings(user: Users = Depends(get_current_user)):
 
 @router.post('', response_model=SBooking)
 async def add_booking(
+    background_tasks: BackgroundTasks,
     room_id: int, 
     date_from: date,
     date_to: date,
@@ -30,7 +32,10 @@ async def add_booking(
     if not booking:
         raise RoomConnotBeBooked()
     booking_dict = parse_obj_as(SBooking, booking).dict()
-    send_booking_confirmation_email.delay(booking_dict, user.email)
+    # вариант с celery
+    # send_booking_confirmation_email.delay(booking_dict, user.email)
+    # вариант встроенный background tasks
+    background_tasks.add_task(send_booking_confirmation_email, booking_dict, user.email) # type: ignore
     return booking_dict
 
 

@@ -1,3 +1,5 @@
+# from time import sleep
+
 from pydantic import EmailStr
 
 from app.tasks.celery import celery
@@ -22,11 +24,12 @@ def process_pic(
     im_resized_200_100.save(f'app/static/images/resized_200_100_{im_path.name}')
 
 
-@celery.task
+# @celery.task
 def send_booking_confirmation_email(
     booking: dict,
     email_to: EmailStr
 ):
+    # sleep(10)
     email_to_mock = settings.SMTP_USER
     msg_content = create_booking_confirmation_templates(booking, email_to_mock)
     with smtplib.SMTP_SSL(settings.SMTP_HOST, settings.SMTP_PORT) as server:
