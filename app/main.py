@@ -14,8 +14,12 @@ from redis import asyncio as aioredis
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 
+from app.admin.views import BookingsAdmin, UsersAdmin
+from app.database import engine
+
 
 from app.bookings.router import router as router_bookings
+from app.users.models import Users
 from app.users.router import router as router_users
 from app.hotels.router import router as router_hotels
 from app.hotels.rooms.router import router as router_rooms
@@ -24,6 +28,10 @@ from app.pages.router import router as router_pages
 from app.images.router import router as router_images
 
 from app.config import settings
+
+
+from sqladmin import Admin, ModelView
+
 
 
 @asynccontextmanager
@@ -57,3 +65,9 @@ app.add_middleware(
     allow_headers=["Content-Type", "Set-Cookie", 
                    "Access-Control-Allow-Headers", "Authorization"],
 )
+
+
+admin = Admin(app, engine)
+
+admin.add_view(UsersAdmin)
+admin.add_view(BookingsAdmin)
