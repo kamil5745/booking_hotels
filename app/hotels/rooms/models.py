@@ -1,4 +1,5 @@
 from sqlalchemy import Column, Integer, ForeignKey, CheckConstraint, String, JSON
+from sqlalchemy.orm import relationship
 from app.database import Base
 
 
@@ -17,5 +18,9 @@ class Rooms(Base):
     quantity = Column(Integer)
     image_id = Column(Integer)
 
+    hotel = relationship("Hotels", back_populates='room')
+    booking = relationship('Bookings', back_populates='room')
 
-
+    
+    def __str__(self) -> str:
+        return f'Номер {self.name}'

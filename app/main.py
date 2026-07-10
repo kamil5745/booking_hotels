@@ -14,7 +14,7 @@ from redis import asyncio as aioredis
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 
-from app.admin.views import BookingsAdmin, UsersAdmin
+from app.admin.views import BookingsAdmin, HotelsAdmin, RoomsAdmin, UsersAdmin
 from app.database import engine
 
 
@@ -29,9 +29,8 @@ from app.images.router import router as router_images
 
 from app.config import settings
 
-
 from sqladmin import Admin, ModelView
-
+from app.admin.auth import authentication_backend
 
 
 @asynccontextmanager
@@ -67,7 +66,9 @@ app.add_middleware(
 )
 
 
-admin = Admin(app, engine)
+admin = Admin(app, engine, authentication_backend=authentication_backend)
 
 admin.add_view(UsersAdmin)
 admin.add_view(BookingsAdmin)
+admin.add_view(HotelsAdmin)
+admin.add_view(RoomsAdmin)
