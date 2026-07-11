@@ -64,6 +64,18 @@ async def ac():
     transport = ASGITransport(app=fastapi_app)
     async with AsyncClient(transport=transport, base_url="http://test") as ac:
         yield ac
+
+
+@pytest.fixture(scope="session")
+async def authenticated_ac():
+    transport = ASGITransport(app=fastapi_app)
+    async with AsyncClient(transport=transport, base_url="http://test") as ac:
+        await ac.post("/auth/login", json={
+            "email":"test@test.com",
+            "password": "test"
+        })
+        assert ac.cookies["booking_access_token"]
+        yield ac
     
 
 @pytest.fixture(scope="function")
