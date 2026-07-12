@@ -2,6 +2,7 @@ from datetime import date
 from fastapi import APIRouter, Depends, Request, status
 from pydantic import parse_obj_as
 from fastapi import BackgroundTasks
+from fastapi_versioning import version
 
 from app.bookings.dao import BookingDAO
 from app.bookings.schemas import SBooking, SBookingResponse
@@ -16,11 +17,13 @@ router = APIRouter(
 )
 
 @router.get('', response_model= list[SBookingResponse])
+@version(1)
 async def get_bookings(user: Users = Depends(get_current_user)):
     return await BookingDAO.find_all(user_id=user.id) # type: ignore
 
 
 @router.post('', response_model=SBooking)
+@version(2)
 async def add_booking(
     background_tasks: BackgroundTasks,
     room_id: int, 
@@ -40,6 +43,7 @@ async def add_booking(
 
 
 @router.delete('/{booking_id}', status_code=status.HTTP_204_NO_CONTENT) 
+@version(1)
 async def delete_booking(
     booking_id: int,
     user: Users = Depends(get_current_user)
@@ -50,5 +54,6 @@ async def delete_booking(
 
 
 @router.get('/{booking_id}')
+@version(1)
 def get_booking(booking_id: int):
     pass
