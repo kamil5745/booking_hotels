@@ -3,6 +3,7 @@ amqp==5.3.1
 annotated-doc==0.0.4
 annotated-types==0.7.0
 anyio==4.13.0
+asgiref==3.11.1
 asttokens==3.0.1
 asyncpg==0.31.0
 bcrypt==4.0.1
@@ -60,6 +61,7 @@ pendulum==3.2.0
 pillow==12.3.0
 platformdirs==4.10.0
 pluggy==1.6.0
+prometheus-fastapi-instrumentator==8.0.2
 prometheus_client==0.25.0
 prompt_toolkit==3.0.52
 psutil==7.2.2
@@ -91,6 +93,7 @@ shellingham==1.5.4
 six==1.17.0
 sqladmin==0.28.0
 SQLAlchemy==2.0.50
+sqlparse==0.5.5
 stack-data==0.6.3
 starlette==1.2.1
 tornado==6.5.7

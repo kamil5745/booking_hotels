@@ -13,6 +13,7 @@ from fastapi_cache.decorator import cache
 from redis import asyncio as aioredis
 from sqladmin import Admin, ModelView
 from fastapi_versioning import VersionedFastAPI
+from prometheus_fastapi_instrumentator import Instrumentator
 
 from app.admin.auth import authentication_backend
 from app.admin.views import BookingsAdmin, HotelsAdmin, RoomsAdmin, UsersAdmin
@@ -23,6 +24,7 @@ from app.hotels.rooms.router import router as router_rooms
 from app.hotels.router import router as router_hotels
 from app.images.router import router as router_images
 from app.pages.router import router as router_pages
+from app.prometheus.router import router as router_prometheus
 from app.users.models import Users
 from app.users.router import router as router_users
 from app.logger import logger
@@ -45,6 +47,8 @@ app.include_router(router_rooms)
 
 app.include_router(router_pages)
 app.include_router(router_images)
+
+app.include_router(router_prometheus)
 
 origins = [
     'https://localhost:3000'
@@ -69,6 +73,17 @@ app = VersionedFastAPI(
 #     ],
 )
 
+app.mount("/static", StaticFiles(directory="app/static"), "static")
+
+
+instrumentator = Instrumentator(
+    should_group_status_codes=False,
+    excluded_handlers=[".*admin.*", "/metrics"],
+)
+
+instrumentator.instrument(app).expose(app)
+
+
 admin = Admin(app, engine, authentication_backend=authentication_backend)
 
 admin.add_view(UsersAdmin)
@@ -81,11 +96,10 @@ async def add_process_time_header(request: Request, call_next):
     start_time = time.time()
     response = await call_next(request) #
     process_time = time.time() - start_time
-    logger.info("Request handling time", extra={
-        "process_time":round(process_time, 4)
-    })
+    # logger.info("Request handling time", extra={
+    #     "process_time":round(process_time, 4)
+    # })
     return response #
 
 
 
-app.mount("/static", StaticFiles(directory="app/static"), "static")
